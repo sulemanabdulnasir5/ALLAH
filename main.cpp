@@ -1,93 +1,126 @@
 #include <iostream>
 #include <vector>
-#include <fstream>
-#include <sstream>
 using namespace std;
+
+/* =========================
+   STUDENT CLASS
+========================= */
 
 class Student {
 public:
+    string name;
     string indexNumber;
-    string fullName;
 
-    Student(string idx, string name) {
-        indexNumber = idx;
-        fullName = name;
+    Student(string n, string i) {
+        name = n;
+        indexNumber = i;
+    }
+
+    void display() {
+        cout << "Name: " << name
+             << ", Index Number: " << indexNumber << endl;
     }
 };
 
 vector<Student> students;
 
-// Load students from file
-void loadStudents() {
-    ifstream file("students.txt");
-    string line;
+class AttendanceSession {
+public:
+    string courseCode;
+    string date;
+    string startTime;
+    int duration;
 
-    while (getline(file, line)) {
-        stringstream ss(line);
-        string idx, name;
-        getline(ss, idx, ',');
-        getline(ss, name);
-        students.push_back(Student(idx, name));
+    AttendanceSession(string c, string d, string s, int dur) {
+        courseCode = c;
+        date = d;
+        startTime = s;
+        duration = dur;
     }
-    file.close();
-}
 
-// Save students to file
-void saveStudents() {
-    ofstream file("students.txt");
-    for (int i = 0; i < students.size(); i++) {
-        file << students[i].indexNumber << ","
-             << students[i].fullName << endl;
+    void displaySession() {
+        cout << "Course: " << courseCode
+             << ", Date: " << date
+             << ", Start Time: " << startTime
+             << ", Duration: " << duration << " hour(s)" << endl;
     }
-    file.close();
-}
+};
+
+vector<AttendanceSession> sessions;
+
+/* =========================
+   FUNCTIONS WEEK 1
+========================= */
 
 void registerStudent() {
-    string idx, name;
-    cout << "Index Number: ";
-    cin >> idx;
+    string name, index;
+
     cin.ignore();
-    cout << "Full Name: ";
+    cout << "Enter Student Name: ";
     getline(cin, name);
 
-    students.push_back(Student(idx, name));
-    saveStudents();
-    cout << "Student Registered.\n";
+    cout << "Enter Index Number: ";
+    getline(cin, index);
+
+    students.push_back(Student(name, index));
+    cout << "Student Registered Successfully!\n";
 }
 
 void viewStudents() {
     if (students.empty()) {
-        cout << "No students found.\n";
+        cout << "No students registered.\n";
         return;
     }
 
     for (int i = 0; i < students.size(); i++) {
-        cout << students[i].indexNumber
-             << " - "
-             << students[i].fullName << endl;
+        students[i].display();
     }
 }
 
+void createSession() {
+    string course, date, time;
+    int duration;
+
+    cout << "Enter Course Code: ";
+    cin >> course;
+
+    cout << "Enter Date (YYYY-MM-DD): ";
+    cin >> date;
+
+    cout << "Enter Start Time: ";
+    cin >> time;
+
+    cout << "Enter Duration (hours): ";
+    cin >> duration;
+
+    sessions.push_back(AttendanceSession(course, date, time, duration));
+    cout << "Session Created Successfully!\n";
+}
+/* =========================
+   MAIN
+========================= */
+
 int main() {
-    loadStudents();
     int choice;
 
     do {
-        cout << "\n===== WEEK 1 =====\n";
+        cout << "\n===== WEEK 2 =====\n";
         cout << "1. Register Student\n";
         cout << "2. View Students\n";
-        cout << "3. Exit\n";
+        cout << "3. Create Attendance Session\n";
+        cout << "4. Exit\n";
         cout << "Choice: ";
         cin >> choice;
 
         switch (choice) {
             case 1: registerStudent(); break;
             case 2: viewStudents(); break;
-            case 3: cout << "Exiting...\n"; break;
-            default: cout << "Invalid choice.\n";
+            case 3: createSession(); break;
+            case 4: cout << "Exiting...\n"; break;
+            default: cout << "Invalid choice!\n";
         }
 
-    } while (choice != 3);
+    } while (choice != 4);
 
     return 0;
 }
